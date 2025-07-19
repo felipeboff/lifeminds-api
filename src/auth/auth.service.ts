@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, NotFoundException, UnauthorizedExcepti
 import { compareSync } from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 import { User } from '@prisma/client';
-import { PrismaService } from '../prisma.service';
+import { PrismaService } from '../shared/prisma/prisma.service';
 import * as dayjs from 'dayjs';
 import { JwtService } from '@nestjs/jwt';
 import { RefreshSessionDto } from './dto/refresh-session.dto';
