@@ -26,6 +26,6 @@ export class Session {
   userAgent?: string;
 
   @ManyToOne(() => User)
-  @JoinColumn({ referencedColumnName: 'id' })
+  @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
   userId: string;
 }

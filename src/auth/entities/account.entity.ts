@@ -23,25 +23,25 @@ export class Account {
   @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
   userId: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   accessToken?: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   refreshToken?: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   idToken?: string;
 
-  @Column({ type: 'timestamp' })
+  @Column({ type: 'timestamp', nullable: true })
   accessTokenExpiresAt?: Date;
 
-  @Column({ type: 'timestamp' })
+  @Column({ type: 'timestamp', nullable: true })
   refreshTokenExpiresAt?: Date;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   scope?: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   password?: string;
 
   @Column({ type: 'timestamp', nullable: false })

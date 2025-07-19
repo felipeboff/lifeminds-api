@@ -14,7 +14,7 @@ export class User {
   @Column({ type: 'boolean', nullable: false })
   emailVerified: boolean;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: true })
   image?: string;
 
   @Column({ type: 'timestamp', nullable: false })
