@@ -25,6 +25,11 @@ enum ShrinkPublic {
   ELDERLY
 }
 
+enum Role {
+  ADMIN
+  USER
+}
+
 model Account {
   id                String  @id @default(cuid())
   userId            String
@@ -54,12 +59,12 @@ model Session {
 
 model User {
   id            String    @id @default(cuid())
-  name          String?
+  name          String
   email         String    @unique
   emailVerified DateTime?
   password      String
   image         String?
-  role          String
+  role          String?
   accounts      Account[]
   sessions      Session[]
   asShrink      Shrink?
