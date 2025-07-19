@@ -10,7 +10,7 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LocalAuthGuard } from '../common/guards/local-auth.guard';
+import { LocalAuthGuard } from './guards/local-auth.guard';
 import { RefreshSessionDto } from './dto/refresh-session.dto';
 
 @Controller('auth')
