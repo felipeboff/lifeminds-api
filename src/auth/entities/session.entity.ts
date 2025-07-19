@@ -1,16 +1,10 @@
-import {
-  Column,
-  Entity,
-  PrimaryGeneratedColumn,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
+import { Column, Entity, ManyToOne, JoinColumn, PrimaryColumn } from 'typeorm';
 
 import { User } from '../../users/entities/user.entity';
 
 @Entity('session')
 export class Session {
-  @PrimaryGeneratedColumn()
+  @PrimaryColumn({ type: 'text', nullable: false })
   id: string;
 
   @Column({ type: 'timestamp', nullable: false })

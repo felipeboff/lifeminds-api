@@ -1,7 +1,7 @@
 import {
   Column,
   Entity,
-  PrimaryGeneratedColumn,
+  PrimaryColumn,
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
@@ -10,7 +10,7 @@ import { User } from '../../users/entities/user.entity';
 
 @Entity('account')
 export class Account {
-  @PrimaryGeneratedColumn()
+  @PrimaryColumn({ type: 'text', nullable: false })
   id: string;
 
   @Column({ type: 'text', nullable: false })
@@ -20,7 +20,7 @@ export class Account {
   providerId: string;
 
   @ManyToOne(() => User)
-  @JoinColumn({ referencedColumnName: 'id' })
+  @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
   userId: string;
 
   @Column({ type: 'text' })

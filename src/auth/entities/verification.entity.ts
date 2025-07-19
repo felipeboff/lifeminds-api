@@ -1,16 +1,8 @@
-import {
-  Column,
-  Entity,
-  PrimaryGeneratedColumn,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
-
-import { User } from '../../users/entities/user.entity';
+import { Column, Entity, PrimaryColumn } from 'typeorm';
 
 @Entity('verification')
 export class Verification {
-  @PrimaryGeneratedColumn()
+  @PrimaryColumn({ type: 'text', nullable: false })
   id: string;
 
   @Column({ type: 'text', nullable: false })
