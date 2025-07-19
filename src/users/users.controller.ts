@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { AuthGuard } from '@thallesp/nestjs-better-auth';
 
 @Controller('users')
 export class UsersController {
@@ -23,8 +23,9 @@ export class UsersController {
   }
 
   @Get('me')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(AuthGuard)
   async findMe(@Req() { user }: { user: any }) {
+    console.log('oi');
     return await this.usersService.findOne(user.id);
   }
 }

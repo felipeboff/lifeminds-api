@@ -6,10 +6,18 @@ import { config } from 'dotenv';
 config();
 
 export const auth = betterAuth({
+  baseURL: 'http://localhost:3001',
   basePath: '/auth',
   trustedOrigins: ['http://localhost:3000'],
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 5,
+  },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+    },
   },
   database: new Pool({
     connectionString: process.env.POSTGRES_URL,
