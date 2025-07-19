@@ -1,21 +1,19 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../shared/prisma/prisma.service';
-import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class UsersRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor() {}
 
-  findUnique(args: Prisma.UserWhereUniqueInput) {
-    return this.prisma.user.findUnique({ where: args });
+  findUnique(args) {
+    throw new Error('Method not implemented.');
   }
 
-  findMany(args?: Prisma.UserFindManyArgs) {
-    return this.prisma.user.findMany(args);
+  findMany(args?) {
+    throw new Error('Method not implemented.');
   }
 
-  create(data: Prisma.UserCreateInput) {
-    return this.prisma.user.create({ data });
+  create(data) {
+    throw new Error('Method not implemented.');
   }
 }
 

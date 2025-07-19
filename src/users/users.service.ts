@@ -20,16 +20,15 @@ export class UsersService {
   }
 
   async create({ name, email, password, role }: CreateUserDto) {
-    const exists = await this.findOneByEmail(email);
-    if (exists) {
-      throw new BadRequestException('Usuário já existe!');
-    }
-    return this.repo.create({
-      name,
-      email,
-      password: await hash(password, 10),
-      role,
-    });
+    // const exists = await this.findOneByEmail(email);
+    // if (exists) {
+    //   throw new BadRequestException('Usuário já existe!');
+    // }
+    // return this.repo.create({
+    //   name,
+    //   email,
+    //   password: await hash(password, 10),
+    //   role,
+    // });
   }
-
 }

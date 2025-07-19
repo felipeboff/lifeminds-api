@@ -1,8 +1,7 @@
-import { Role, User } from '@prisma/client';
 
-export interface CreateUserDto extends Partial<User> {
+export interface CreateUserDto extends Partial<any> {
   name: string;
   email: string;
   password: string;
-  role: Role;
+  // role: Role;
 }
