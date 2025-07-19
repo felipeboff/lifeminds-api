@@ -1,30 +1,22 @@
-import {
-  BadRequestException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { hash } from 'bcryptjs';
-import { PrismaService } from '../prisma.service';
+import { UsersRepository } from './users.repository';
 import { CreateUserDto } from './dto/create-user.dto';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly repo: UsersRepository) {}
 
   async findOne(id: string) {
-    return this.prisma.user.findUnique({
-      where: { id: id },
-    });
+    return this.repo.findUnique({ id });
   }
 
   async findOneByEmail(email: string) {
-    return this.prisma.user.findUnique({
-      where: { email: email },
-    });
+    return this.repo.findUnique({ email });
   }
 
   async findAll() {
-    return this.prisma.user.findMany();
+    return this.repo.findMany();
   }
 
   async create({ name, email, password, role }: CreateUserDto) {
@@ -32,13 +24,11 @@ export class UsersService {
     if (exists) {
       throw new BadRequestException('Usuário já existe!');
     }
-    return this.prisma.user.create({
-      data: {
-        name,
-        email,
-        password: await hash(password, 10),
-        role,
-      },
+    return this.repo.create({
+      name,
+      email,
+      password: await hash(password, 10),
+      role,
     });
   }
 
