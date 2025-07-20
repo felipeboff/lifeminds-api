@@ -1,19 +1,33 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from './entities/user.entity';
+import { Repository } from 'typeorm';
+import { CreateUserDto } from './dto/create-user.dto';
 
 @Injectable()
 export class UsersRepository {
-  constructor() {}
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
 
-  findUnique(args) {
-    throw new Error('Method not implemented.');
+  async findById(userId: string): Promise<User | null> {
+    return await this.usersRepository.findOne({
+      where: { id: userId },
+    });
   }
 
-  findMany(args?) {
-    throw new Error('Method not implemented.');
+  async findByEmail(email: string): Promise<User | null> {
+    return await this.usersRepository.findOne({
+      where: { email },
+    });
   }
 
-  create(data) {
-    throw new Error('Method not implemented.');
+  async findMany(): Promise<User[]> {
+    return await this.usersRepository.find();
+  }
+
+  async create(data: CreateUserDto): Promise<User> {
+    return await this.usersRepository.save(data);
   }
 }
-
