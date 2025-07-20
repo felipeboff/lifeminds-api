@@ -11,15 +11,24 @@ export class User {
   @Column({ type: 'text', nullable: false, unique: true })
   email: string;
 
-  @Column({ type: 'boolean', nullable: false })
+  @Column({ type: 'boolean', nullable: false, default: false })
   emailVerified: boolean;
 
   @Column({ type: 'text', nullable: true })
   image?: string;
 
-  @Column({ type: 'timestamp', nullable: false })
+  @Column({
+    type: 'timestamp',
+    nullable: false,
+    default: () => 'CURRENT_TIMESTAMP',
+  })
   createdAt: Date;
 
-  @Column({ type: 'timestamp', nullable: false })
+  @Column({
+    type: 'timestamp',
+    nullable: false,
+    default: () => 'CURRENT_TIMESTAMP',
+    onUpdate: 'CURRENT_TIMESTAMP',
+  })
   updatedAt: Date;
 }
