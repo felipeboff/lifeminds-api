@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { UsersRepository } from './users.repository';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from 'better-auth/*';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class UsersService {
@@ -24,6 +25,13 @@ export class UsersService {
     if (exists) {
       throw new BadRequestException('User with this email already exists');
     }
-    return this.userRepo.create(data);
+
+    const user: CreateUserDto = {
+      ...data,
+      password: bcrypt.hashSync(data.password, 10),
+      id: crypto.randomUUID(),
+    };
+
+    return this.userRepo.create(user);
   }
 }
