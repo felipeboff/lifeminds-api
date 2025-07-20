@@ -7,11 +7,11 @@ import {
   Param,
   Post,
   UsePipes,
-  ValidationPipe,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { isUUID } from 'class-validator';
 import { CreateUserDto, CreateUserSchema } from './dto/create-user.dto';
+import { ZodValidationPipe } from 'src/common/pipes/zod-validation.pipe';
 
 @Controller('users')
 export class UsersController {
@@ -23,7 +23,7 @@ export class UsersController {
   }
 
   @Post()
-  @UsePipes(new ValidationPipe({ transform: true }))
+  @UsePipes(new ZodValidationPipe(CreateUserSchema))
   create(@Body() body: CreateUserDto) {
     return this.usersService.create(body);
   }
