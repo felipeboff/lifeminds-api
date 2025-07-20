@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { compareSync } from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 import * as dayjs from 'dayjs';
@@ -15,14 +20,14 @@ export class AuthService {
   ) {}
 
   async validateUser(email: string, password: string) {
-    const user = await this.users.findOneByEmail(email);
+    // const user = await this.users.findOneByEmail(email);
 
     // if (!user) throw new UnauthorizedException('Credenciais inválidas!');
 
     // if (!compareSync(password, user.password))
     //   throw new UnauthorizedException('Credenciais inválidas!');
 
-    return user;
+    return null;
   }
 
   async validateSession(tokenId: string) {
@@ -31,7 +36,6 @@ export class AuthService {
     //     id: tokenId,
     //   },
     // });
-
     // if (!session) throw new UnauthorizedException('Token inválido!');
   }
 
@@ -83,7 +87,6 @@ export class AuthService {
     //   exp: number;
     //   iat: number;
     // };
-
     // const newSession = await this.prisma.session.create({
     //   data: {
     //     id: payload.jti,
@@ -116,12 +119,9 @@ export class AuthService {
     //     user: true,
     //   },
     // });
-
     // if (!token)
     //   throw new NotFoundException('Token de atualização não encontrado!');
-
     // const refreshTokenExpired = dayjs().isAfter(token.expires);
-
     // if (refreshTokenExpired) {
     //   await this.prisma.session.delete({
     //     where: {
@@ -131,11 +131,9 @@ export class AuthService {
     //
     //   throw new BadRequestException('Token de atualização expirado!');
     // }
-
     // const { access_token, refresh_token } = await this.createSession(
     //   token.user,
     // );
-
     // return { access_token, refresh_token };
   }
 }
