@@ -22,4 +22,11 @@ export const auth = betterAuth({
   database: new Pool({
     connectionString: process.env.POSTGRES_URL,
   }),
+  advanced: {
+    database: {
+      generateId: () => {
+        return crypto.randomUUID();
+      },
+    },
+  },
 });

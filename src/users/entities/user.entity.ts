@@ -1,8 +1,9 @@
-import { Column, Entity, PrimaryColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { UserRole } from '../dto/create-user.dto';
 
 @Entity('user')
 export class User {
-  @PrimaryColumn({ type: 'text', nullable: false })
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column({ type: 'text', nullable: false })
@@ -11,11 +12,17 @@ export class User {
   @Column({ type: 'text', nullable: false, unique: true })
   email: string;
 
+  @Column({ type: 'text', nullable: false })
+  password: string;
+
   @Column({ type: 'boolean', nullable: false, default: false })
   emailVerified: boolean;
 
   @Column({ type: 'text', nullable: true })
   image?: string;
+
+  @Column({ type: 'text', nullable: true })
+  role: UserRole;
 
   @Column({
     type: 'timestamp',
