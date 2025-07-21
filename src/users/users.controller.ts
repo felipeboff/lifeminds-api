@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   HttpException,
   HttpStatus,
   Param,
@@ -39,11 +40,20 @@ export class UsersController {
   }
 
   @Put(':userId')
-  @UsePipes(new ZodValidationPipe(UpdateUserSchema))
-  updateUser(@Param('userId') userId: string, @Body() body: UpdateUserDto) {
+  // @UsePipes(new ZodValidationPipe(UpdateUserSchema))
+  updateUser(
+    @Param('userId') userId: string,
+    @Body() body: UpdateUserDto,
+    @Headers() headers,
+  ) {
+    console.log('headers:\n', JSON.stringify(headers, null, 2));
+    console.log('body:\n', JSON.stringify(body, null, 2));
+
     if (!isUUID(userId)) {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
     }
-    return this.usersService.update(userId, body);
+    const user = this.usersService.update(userId, body);
+    console.log('user:\n', JSON.stringify(user, null, 2));
+    return user;
   }
 }
