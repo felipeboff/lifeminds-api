@@ -33,7 +33,7 @@ export class UsersRepository {
   }
 
   async update(userId: string, data: UpdateUserDto): Promise<User> {
-    console.log('data', data);
-    return (await this.usersRepository.update(userId, data)) as unknown as User;
+    await this.usersRepository.update(userId, data);
+    return (await this.findById(userId)) as User;
   }
 }
