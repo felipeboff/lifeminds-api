@@ -8,11 +8,17 @@ export class ZodValidationPipe<T extends ZodTypeAny> implements PipeTransform {
   transform(value: unknown): z.infer<T> {
     const result = this.schema.safeParse(value);
     if (!result.success) {
+      console.log(result.error.errors);
       throw new BadRequestException({
         message: 'Validation failed',
-        error: result.error.errors.map((err) => ({
-          message: err.path.join(' ') + ': ' + err.message,
-        })),
+        error: result.error.errors.reduce<Record<string, string>>(
+          (acc, err) => {
+            const key = err.path.join('.');
+            acc[key] = err.message;
+            return acc;
+          },
+          {},
+        ),
       });
     }
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return
