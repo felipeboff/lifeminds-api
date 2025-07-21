@@ -1,13 +1,9 @@
-import { Column, Entity, PrimaryColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { UserRole } from '../dto/create-user.dto';
 
 @Entity('user')
 export class User {
-  @PrimaryColumn({
-    type: 'text',
-    nullable: false,
-    default: () => 'uuid_generate_v4()',
-  })
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column({ type: 'text', nullable: false })
