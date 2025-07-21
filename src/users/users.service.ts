@@ -3,6 +3,7 @@ import { UsersRepository } from './users.repository';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from 'better-auth/*';
 import * as bcrypt from 'bcryptjs';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -33,5 +34,13 @@ export class UsersService {
     };
 
     return this.userRepo.create(user);
+  }
+
+  async update(userId: string, data: UpdateUserDto): Promise<User> {
+    const user = await this.userRepo.findById(userId);
+    if (!user) {
+      throw new BadRequestException('User not found');
+    }
+    return this.userRepo.update(userId, data);
   }
 }

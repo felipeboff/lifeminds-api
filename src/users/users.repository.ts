@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersRepository {
@@ -29,5 +30,9 @@ export class UsersRepository {
 
   async create(data: CreateUserDto): Promise<User> {
     return await this.usersRepository.save(data);
+  }
+
+  async update(userId: string, data: UpdateUserDto): Promise<User> {
+    return (await this.usersRepository.update(userId, data)) as unknown as User;
   }
 }
