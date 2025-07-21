@@ -1,11 +1,7 @@
-import { CreateUserDto, UserRole } from './create-user.dto';
+import { z } from 'zod';
+import { CreateUserSchema } from './create-user.dto';
 
-export interface UpdateUserDto extends Partial<CreateUserDto> {
-  id: string;
-  name?: string;
-  email?: string;
-  emailVerified?: boolean;
-  password?: string;
-  image?: string;
-  role?: UserRole;
-}
+export const UpdateUserSchema = CreateUserSchema.partial().omit({
+  id: true,
+});
+export type UpdateUserDto = z.infer<typeof UpdateUserSchema>;
