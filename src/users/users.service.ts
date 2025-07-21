@@ -27,9 +27,10 @@ export class UsersService {
       throw new BadRequestException('User with this email already exists');
     }
 
-    const user: CreateUserDto = {
+    const user: CreateUserDto & { id: string } = {
       ...data,
       password: bcrypt.hashSync(data.password, 10),
+      id: crypto.randomUUID(),
     };
 
     return this.usersRepo.create(user);
