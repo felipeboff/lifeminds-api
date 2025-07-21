@@ -1,34 +1,37 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { hash } from 'bcryptjs';
 import { UsersRepository } from './users.repository';
 import { CreateUserDto } from './dto/create-user.dto';
+import { User } from 'better-auth/*';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly repo: UsersRepository) {}
+  constructor(private readonly userRepo: UsersRepository) {}
 
-  async findOne(id: string) {
-    return this.repo.findUnique({ id });
+  async findById(userId: string): Promise<User> {
+    const user = await this.userRepo.findById(userId);
+    if (!user) {
+      throw new BadRequestException('User not found');
+    }
+    return user;
   }
 
-  async findOneByEmail(email: string) {
-    return this.repo.findUnique({ email });
+  findAll(): Promise<User[]> {
+    return this.userRepo.findMany();
   }
 
-  async findAll() {
-    return this.repo.findMany();
-  }
+  async create(data: CreateUserDto): Promise<User> {
+    const exists = await this.userRepo.findByEmail(data.email);
+    if (exists) {
+      throw new BadRequestException('User with this email already exists');
+    }
 
-  async create({ name, email, password, role }: CreateUserDto) {
-    // const exists = await this.findOneByEmail(email);
-    // if (exists) {
-    //   throw new BadRequestException('Usuário já existe!');
-    // }
-    // return this.repo.create({
-    //   name,
-    //   email,
-    //   password: await hash(password, 10),
-    //   role,
-    // });
+    const user: CreateUserDto = {
+      ...data,
+      password: bcrypt.hashSync(data.password, 10),
+      id: crypto.randomUUID(),
+    };
+
+    return this.userRepo.create(user);
   }
 }
