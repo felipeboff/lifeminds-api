@@ -7,10 +7,10 @@ import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly userRepo: UsersRepository) {}
+  constructor(private readonly usersRepo: UsersRepository) {}
 
   async findById(userId: string): Promise<User> {
-    const user = await this.userRepo.findById(userId);
+    const user = await this.usersRepo.findById(userId);
     if (!user) {
       throw new BadRequestException('User not found');
     }
@@ -18,11 +18,11 @@ export class UsersService {
   }
 
   findAll(): Promise<User[]> {
-    return this.userRepo.findMany();
+    return this.usersRepo.findMany();
   }
 
   async create(data: CreateUserDto): Promise<User> {
-    const exists = await this.userRepo.findByEmail(data.email);
+    const exists = await this.usersRepo.findByEmail(data.email);
     if (exists) {
       throw new BadRequestException('User with this email already exists');
     }
@@ -33,22 +33,22 @@ export class UsersService {
       id: crypto.randomUUID(),
     };
 
-    return this.userRepo.create(user);
+    return this.usersRepo.create(user);
   }
 
   async update(userId: string, data: UpdateUserDto): Promise<User> {
-    const user = await this.userRepo.findById(userId);
+    const user = await this.usersRepo.findById(userId);
     if (!user) {
       throw new BadRequestException('User not found');
     }
-    return this.userRepo.update(userId, data);
+    return this.usersRepo.update(userId, data);
   }
 
   async delete(userId: string): Promise<void> {
-    const user = await this.userRepo.findById(userId);
+    const user = await this.usersRepo.findById(userId);
     if (!user) {
       throw new BadRequestException('User not found');
     }
-    await this.userRepo.delete(userId);
+    await this.usersRepo.delete(userId);
   }
 }

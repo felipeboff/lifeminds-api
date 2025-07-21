@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -27,9 +28,8 @@ export class UsersController {
   create(@Body() body: CreateUserDto) {
     const userParsed = CreateUserSchema.safeParse(body);
     if (!userParsed.success) {
-      throw new HttpException(
+      throw new BadRequestException(
         userParsed.error.errors.map((err) => err.message).join(', '),
-        HttpStatus.BAD_REQUEST,
       );
     }
     return this.usersService.create(body);
