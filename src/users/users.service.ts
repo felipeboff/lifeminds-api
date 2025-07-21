@@ -30,7 +30,6 @@ export class UsersService {
     const user: CreateUserDto = {
       ...data,
       password: bcrypt.hashSync(data.password, 10),
-      id: crypto.randomUUID(),
     };
 
     return this.usersRepo.create(user);

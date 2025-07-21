@@ -3,7 +3,11 @@ import { UserRole } from '../dto/create-user.dto';
 
 @Entity('user')
 export class User {
-  @PrimaryColumn({ type: 'text', nullable: false })
+  @PrimaryColumn({
+    type: 'text',
+    nullable: false,
+    default: () => 'uuid_generate_v4()',
+  })
   id: string;
 
   @Column({ type: 'text', nullable: false })

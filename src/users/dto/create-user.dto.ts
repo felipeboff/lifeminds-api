@@ -9,14 +9,6 @@ export enum UserRole {
 
 export const CreateUserSchema = z
   .object({
-    id: z
-      .string({
-        required_error: 'ID is required',
-        invalid_type_error: 'ID must be a string',
-      })
-      .uuid({ message: 'ID must be a valid UUID' })
-      .optional(),
-
     name: z
       .string({
         required_error: 'Name is required',
