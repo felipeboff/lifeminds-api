@@ -36,4 +36,8 @@ export class UsersRepository {
     await this.usersRepository.update(userId, data);
     return (await this.findById(userId)) as User;
   }
+
+  async delete(userId: string): Promise<void> {
+    await this.usersRepository.delete(userId);
+  }
 }

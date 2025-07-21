@@ -43,4 +43,12 @@ export class UsersService {
     }
     return this.userRepo.update(userId, data);
   }
+
+  async delete(userId: string): Promise<void> {
+    const user = await this.userRepo.findById(userId);
+    if (!user) {
+      throw new BadRequestException('User not found');
+    }
+    await this.userRepo.delete(userId);
+  }
 }

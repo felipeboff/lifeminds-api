@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpException,
   HttpStatus,
@@ -55,5 +56,13 @@ export class UsersController {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
     }
     return this.usersService.update(userId, body);
+  }
+
+  @Delete(':userId')
+  deleteUser(@Param('userId') userId: string) {
+    if (!isUUID(userId)) {
+      throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
+    }
+    return this.usersService.delete(userId);
   }
 }
