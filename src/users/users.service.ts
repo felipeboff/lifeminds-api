@@ -22,8 +22,8 @@ export class UsersService {
   }
 
   async create(data: CreateUserDto): Promise<User> {
-    const exists = await this.usersRepo.findByEmail(data.email);
-    if (exists) {
+    const userExists = await this.usersRepo.findByEmail(data.email);
+    if (userExists) {
       throw new BadRequestException('User with this email already exists');
     }
 
