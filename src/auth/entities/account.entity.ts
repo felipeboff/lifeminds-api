@@ -1,16 +1,16 @@
 import {
   Column,
   Entity,
-  PrimaryColumn,
   ManyToOne,
   JoinColumn,
+  PrimaryGeneratedColumn,
 } from 'typeorm';
 
 import { User } from '../../users/entities/user.entity';
 
 @Entity('account')
 export class Account {
-  @PrimaryColumn({ type: 'text', nullable: false })
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column({ type: 'text', nullable: false })
@@ -44,9 +44,18 @@ export class Account {
   @Column({ type: 'text', nullable: true })
   password?: string;
 
-  @Column({ type: 'timestamp', nullable: false })
-  createdAt: Date;
+  @Column({
+    type: 'timestamp',
+    nullable: false,
+    default: () => 'CURRENT_TIMESTAMP',
+  })
+  createdAt?: Date;
 
-  @Column({ type: 'timestamp', nullable: false })
-  updatedAt: Date;
+  @Column({
+    type: 'timestamp',
+    nullable: false,
+    default: () => 'CURRENT_TIMESTAMP',
+    onUpdate: 'CURRENT_TIMESTAMP',
+  })
+  updatedAt?: Date;
 }

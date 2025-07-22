@@ -4,6 +4,8 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from '@thallesp/nestjs-better-auth';
+import { auth } from './auth';
 
 @Module({
   imports: [
@@ -21,6 +23,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       inject: [ConfigService],
     }),
     UsersModule,
+    AuthModule.forRoot(auth),
   ],
   controllers: [AppController],
   providers: [AppService],

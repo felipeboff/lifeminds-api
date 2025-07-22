@@ -12,16 +12,13 @@ export class User {
   @Column({ type: 'text', nullable: false, unique: true })
   email: string;
 
-  @Column({ type: 'text', nullable: false })
-  password: string;
-
   @Column({ type: 'boolean', nullable: false, default: false })
   emailVerified: boolean;
 
   @Column({ type: 'text', nullable: true })
   image?: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'text', nullable: false, default: UserRole.PROFESSIONAL })
   role: UserRole;
 
   @Column({

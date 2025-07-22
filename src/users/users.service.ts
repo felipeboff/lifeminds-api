@@ -4,6 +4,8 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { User } from 'better-auth/*';
 import * as bcrypt from 'bcryptjs';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Account } from 'src/auth/entities/account.entity';
+import { CreateAccountDto } from './dto/create-account.dto';
 
 @Injectable()
 export class UsersService {
@@ -21,7 +23,7 @@ export class UsersService {
     return this.usersRepo.findMany();
   }
 
-  async create(data: CreateUserDto): Promise<User> {
+  async create(data: CreateUserDto): Promise<{ user: User; account: Account }> {
     const userExists = await this.usersRepo.findByEmail(data.email);
     if (userExists) {
       throw new BadRequestException('User with this email already exists');
@@ -29,11 +31,24 @@ export class UsersService {
 
     const user: CreateUserDto & { id: string } = {
       ...data,
-      password: bcrypt.hashSync(data.password, 10),
       id: crypto.randomUUID(),
     };
 
-    return this.usersRepo.create(user);
+    const newUser = await this.usersRepo.create(user);
+
+    const account: CreateAccountDto & { id: string } = {
+      id: crypto.randomUUID(),
+      accountId: newUser.id,
+      userId: newUser.id,
+      providerId: 'credential',
+      password: bcrypt.hashSync(data.password, 10),
+    };
+    const newAccount = await this.usersRepo.createAccount(account);
+
+    return {
+      user: newUser,
+      account: newAccount,
+    };
   }
 
   async update(userId: string, data: UpdateUserDto): Promise<User> {
