@@ -9,13 +9,14 @@ import {
   Param,
   Post,
   Put,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { isUUID } from 'class-validator';
 import { CreateUserDto, CreateUserSchema } from './dto/create-user.dto';
 import { UpdateUserDto, UpdateUserSchema } from './dto/update-user.dto';
-import { AuthGuard } from '@thallesp/nestjs-better-auth';
+import { AuthGuard, UserSession } from '@thallesp/nestjs-better-auth';
 
 @Controller('users')
 export class UsersController {
@@ -35,6 +36,12 @@ export class UsersController {
       );
     }
     return this.usersService.create(body);
+  }
+
+  @Get('me')
+  @UseGuards(AuthGuard)
+  getProfile(@Req() request: UserSession) {
+    return request.user;
   }
 
   @Get(':userId')
