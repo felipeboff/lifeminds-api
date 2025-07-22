@@ -9,11 +9,13 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { isUUID } from 'class-validator';
 import { CreateUserDto, CreateUserSchema } from './dto/create-user.dto';
 import { UpdateUserDto, UpdateUserSchema } from './dto/update-user.dto';
+import { AuthGuard } from '@thallesp/nestjs-better-auth';
 
 @Controller('users')
 export class UsersController {
@@ -36,6 +38,7 @@ export class UsersController {
   }
 
   @Get(':userId')
+  @UseGuards(AuthGuard)
   findById(@Param('userId') userId: string) {
     if (!isUUID(userId)) {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
