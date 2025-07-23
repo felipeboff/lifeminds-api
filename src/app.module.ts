@@ -6,6 +6,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth';
+import { ProfessionalsModule } from './professionals/professional.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { auth } from './auth';
       inject: [ConfigService],
     }),
     UsersModule,
+    ProfessionalsModule,
     AuthModule.forRoot(auth),
   ],
   controllers: [AppController],
