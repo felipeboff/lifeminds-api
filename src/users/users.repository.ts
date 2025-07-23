@@ -4,7 +4,7 @@ import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { Account } from 'src/auth/entities/account.entity';
+import { Account } from 'src/users/entities/account.entity';
 import { CreateAccountDto } from './dto/create-account.dto';
 
 @Injectable()

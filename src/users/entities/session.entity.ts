@@ -1,6 +1,6 @@
 import { Column, Entity, ManyToOne, JoinColumn, PrimaryColumn } from 'typeorm';
 
-import { User } from '../../users/entities/user.entity';
+import { User } from './user.entity';
 
 @Entity('session')
 export class Session {

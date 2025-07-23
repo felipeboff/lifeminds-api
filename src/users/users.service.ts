@@ -4,7 +4,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { User } from 'better-auth/*';
 import * as bcrypt from 'bcryptjs';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { Account } from 'src/auth/entities/account.entity';
+import { Account } from 'src/users/entities/account.entity';
 import { CreateAccountDto } from './dto/create-account.dto';
 
 @Injectable()

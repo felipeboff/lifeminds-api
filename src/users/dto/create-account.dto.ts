@@ -1,3 +1,3 @@
-import { Account } from 'src/auth/entities/account.entity';
+import { Account } from 'src/users/entities/account.entity';
 
 export type CreateAccountDto = Omit<Account, 'id'>;
