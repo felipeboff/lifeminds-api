@@ -35,7 +35,7 @@ export class UsersController {
         userParsed.error.errors.map((err) => err.message).join(', '),
       );
     }
-    return this.usersService.create(body);
+    return this.usersService.create(userParsed.data);
   }
 
   @Get('me')
@@ -44,17 +44,17 @@ export class UsersController {
     return request.user;
   }
 
-  @Get(':userId')
+  @Get(':id')
   @UseGuards(AuthGuard)
-  findById(@Param('userId') userId: string) {
-    if (!isUUID(userId)) {
+  findById(@Param('id') id: string) {
+    if (!isUUID(id)) {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
     }
-    return this.usersService.findById(userId);
+    return this.usersService.findById(id);
   }
 
-  @Put(':userId')
-  updateUser(@Param('userId') userId: string, @Body() body: UpdateUserDto) {
+  @Put(':id')
+  updateUser(@Param('id') id: string, @Body() body: UpdateUserDto) {
     const userParsed = UpdateUserSchema.safeParse(body);
     if (!userParsed.success) {
       throw new HttpException(
@@ -62,17 +62,17 @@ export class UsersController {
         HttpStatus.BAD_REQUEST,
       );
     }
-    if (!isUUID(userId)) {
+    if (!isUUID(id)) {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
     }
-    return this.usersService.update(userId, body);
+    return this.usersService.update(id, body);
   }
 
-  @Delete(':userId')
-  deleteUser(@Param('userId') userId: string) {
-    if (!isUUID(userId)) {
+  @Delete(':id')
+  deleteUser(@Param('id') id: string) {
+    if (!isUUID(id)) {
       throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
     }
-    return this.usersService.delete(userId);
+    return this.usersService.delete(id);
   }
 }

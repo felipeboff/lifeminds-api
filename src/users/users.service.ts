@@ -11,8 +11,8 @@ import { CreateAccountDto } from './dto/create-account.dto';
 export class UsersService {
   constructor(private readonly usersRepo: UsersRepository) {}
 
-  async findById(userId: string): Promise<User> {
-    const user = await this.usersRepo.findById(userId);
+  async findById(id: string): Promise<User> {
+    const user = await this.usersRepo.findById(id);
     if (!user) {
       throw new BadRequestException('User not found');
     }
@@ -51,19 +51,19 @@ export class UsersService {
     };
   }
 
-  async update(userId: string, data: UpdateUserDto): Promise<User> {
-    const user = await this.usersRepo.findById(userId);
+  async update(id: string, data: UpdateUserDto): Promise<User> {
+    const user = await this.usersRepo.findById(id);
     if (!user) {
       throw new BadRequestException('User not found');
     }
-    return this.usersRepo.update(userId, data);
+    return this.usersRepo.update(id, data);
   }
 
-  async delete(userId: string): Promise<void> {
-    const user = await this.usersRepo.findById(userId);
+  async delete(id: string): Promise<void> {
+    const user = await this.usersRepo.findById(id);
     if (!user) {
       throw new BadRequestException('User not found');
     }
-    await this.usersRepo.delete(userId);
+    await this.usersRepo.delete(id);
   }
 }

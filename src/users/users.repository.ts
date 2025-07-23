@@ -16,9 +16,9 @@ export class UsersRepository {
     private accountsRepository: Repository<Account>,
   ) {}
 
-  async findById(userId: string): Promise<User | null> {
+  async findById(id: string): Promise<User | null> {
     return await this.usersRepository.findOne({
-      where: { id: userId },
+      where: { id: id },
     });
   }
 
@@ -36,13 +36,13 @@ export class UsersRepository {
     return await this.usersRepository.save(data);
   }
 
-  async update(userId: string, data: UpdateUserDto): Promise<User> {
-    await this.usersRepository.update(userId, data);
-    return (await this.findById(userId)) as User;
+  async update(id: string, data: UpdateUserDto): Promise<User> {
+    await this.usersRepository.update(id, data);
+    return (await this.findById(id)) as User;
   }
 
-  async delete(userId: string): Promise<void> {
-    await this.usersRepository.delete(userId);
+  async delete(id: string): Promise<void> {
+    await this.usersRepository.delete(id);
   }
 
   async createAccount(data: CreateAccountDto): Promise<Account> {
