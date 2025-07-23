@@ -13,7 +13,7 @@ export const CreateProfessionalSchema = z
 
     phone: z.string().nonempty({ message: 'Phone is required' }).optional(),
 
-    userId: z.uuid({ message: 'userId is required' }),
+    userId: z.string().uuid({ message: 'userId is required' }),
   })
   .strict();
 
