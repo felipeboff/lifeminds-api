@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Professional } from './entities/professional.entity';
 import { Repository } from 'typeorm';
 import { CreateProfessionalDto } from './dto/create-professional.dto';
-import { UpdateProfessionalDto } from './dto/update-profesisonal.dto';
+import { UpdateProfessionalDto } from './dto/update-professional.dto';
 
 @Injectable()
 export class ProfessionalsRepository {
