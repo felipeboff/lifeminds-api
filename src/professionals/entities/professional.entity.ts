@@ -1,10 +1,12 @@
+import { Patient } from 'src/patients/entities/patient.entity';
 import { User } from 'src/users/entities/user.entity';
 import {
   Column,
   Entity,
   PrimaryGeneratedColumn,
-  ManyToOne,
   JoinColumn,
+  OneToMany,
+  OneToOne,
 } from 'typeorm';
 
 @Entity('professionals')
@@ -24,7 +26,7 @@ export class Professional {
   @Column({ type: 'text', nullable: true })
   phone?: string;
 
-  @ManyToOne(() => User)
+  @OneToOne(() => User)
   @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
   userId: string;
 
@@ -42,4 +44,7 @@ export class Professional {
     onUpdate: 'CURRENT_TIMESTAMP',
   })
   updatedAt: Date;
+
+  @OneToMany(() => Patient, (patient) => patient.professionalId)
+  patients: Patient[];
 }
