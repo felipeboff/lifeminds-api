@@ -3,7 +3,6 @@ import { Pool } from 'pg';
 import { config } from 'dotenv';
 import { bearer } from 'better-auth/plugins';
 
-// Load environment variables from .env file
 config();
 
 export const auth = betterAuth({
