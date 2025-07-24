@@ -6,7 +6,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
-import { User } from '../../users/entities/user.entity';
+import { User } from './user.entity';
 
 @Entity('account')
 export class Account {

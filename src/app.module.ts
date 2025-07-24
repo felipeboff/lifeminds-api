@@ -4,8 +4,10 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AuthModule } from '@thallesp/nestjs-better-auth';
+import { AuthModule, AuthGuard } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth';
+import { ProfessionalsModule } from './professionals/professional.module';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
   imports: [
@@ -23,9 +25,16 @@ import { auth } from './auth';
       inject: [ConfigService],
     }),
     UsersModule,
+    ProfessionalsModule,
     AuthModule.forRoot(auth),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+    AppService,
+  ],
 })
 export class AppModule {}

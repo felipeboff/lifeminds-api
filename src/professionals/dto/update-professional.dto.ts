@@ -3,11 +3,13 @@ import { CreateProfessionalSchema } from './create-professional.dto';
 
 export const UpdateProfessionalSchema =
   CreateProfessionalSchema.partial().extend({
-    id: z.uuid({ message: 'ID must be a valid UUID' }),
-    createdAt: z.iso
+    id: z.string().uuid({ message: 'ID must be a valid UUID' }),
+    createdAt: z
+      .string()
       .datetime({ message: 'CreatedAt must be a valid datetime string' })
       .optional(),
-    updatedAt: z.iso
+    updatedAt: z
+      .string()
       .datetime({ message: 'UpdatedAt must be a valid datetime string' })
       .optional(),
   });

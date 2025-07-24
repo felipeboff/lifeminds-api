@@ -11,7 +11,7 @@ export const CreateUserSchema = z
   .object({
     name: z.string().nonempty({ message: 'Name is required' }),
 
-    email: z.email({ message: 'Invalid email format' }),
+    email: z.string().email({ message: 'Invalid email format' }),
 
     password: z
       .string()
