@@ -43,7 +43,7 @@ export class ProfessionalsController {
   @Put(':id')
   update(@Param('id') id: string, @Body() body: UpdateProfessionalDto) {
     if (!isUUID(id)) {
-      throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
+      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
     }
 
     const professionalParsed = UpdateProfessionalSchema.safeParse(body);

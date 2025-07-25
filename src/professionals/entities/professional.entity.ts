@@ -9,7 +9,7 @@ import {
   OneToOne,
 } from 'typeorm';
 
-@Entity('professionals')
+@Entity('professional')
 export class Professional {
   @PrimaryGeneratedColumn('uuid')
   id: string;
