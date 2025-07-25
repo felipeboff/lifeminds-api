@@ -9,7 +9,7 @@ import { UpdatePatientDto } from './dto/update-patient.dto';
 export class PatientsService {
   constructor(
     private readonly patientsRepo: PatientsRepository,
-    private readonly ProfessionalsRepo: ProfessionalsRepository,
+    private readonly professionalsRepo: ProfessionalsRepository,
   ) {}
 
   async findById(id: string): Promise<Patient> {
@@ -25,7 +25,7 @@ export class PatientsService {
   }
 
   async create(data: CreatePatientDto): Promise<Patient> {
-    const professional = await this.ProfessionalsRepo.findById(
+    const professional = await this.professionalsRepo.findById(
       data.professionalId,
     );
     if (!professional) {

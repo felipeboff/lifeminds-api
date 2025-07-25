@@ -20,13 +20,15 @@ import {
   UpdatePatientDto,
   UpdatePatientSchema,
 } from './dto/update-patient.dto';
+import { Session, UserSession } from '@thallesp/nestjs-better-auth';
 
 @Controller('patients')
 export class PatientsController {
   constructor(private readonly patientsService: PatientsService) {}
 
   @Get()
-  findMany() {
+  findMany(@Session() session: UserSession) {
+    console.log(session);
     return this.patientsService.findMany();
   }
 
