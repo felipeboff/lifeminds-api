@@ -9,6 +9,6 @@ import { ProfessionalsRepository } from './professional.repository';
   imports: [TypeOrmModule.forFeature([Professional])],
   controllers: [ProfessionalsController],
   providers: [ProfessionalsService, ProfessionalsRepository],
-  exports: [ProfessionalsService, TypeOrmModule],
+  exports: [ProfessionalsService, TypeOrmModule, ProfessionalsRepository],
 })
 export class ProfessionalsModule {}
