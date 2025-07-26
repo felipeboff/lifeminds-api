@@ -26,9 +26,15 @@ export class Professional {
   @Column({ type: 'text', nullable: true })
   phone?: string;
 
-  @OneToOne(() => User)
-  @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
+  @OneToOne(() => User, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'userId' })
+  user: User;
+
+  @Column({ type: 'uuid' })
   userId: string;
+
+  @Column({ type: 'uuid' })
+  professionalId: string;
 
   @Column({
     type: 'timestamp',

@@ -9,6 +9,10 @@ import { UserSession } from '@thallesp/nestjs-better-auth';
 export class ProfessionalsService {
   constructor(private readonly professionalsRepo: ProfessionalsRepository) {}
 
+  async findMany(): Promise<Professional[]> {
+    return await this.professionalsRepo.findMany();
+  }
+
   async findById(
     professionalId: string,
     { session }: UserSession,
@@ -41,6 +45,7 @@ export class ProfessionalsService {
     data: CreateProfessionalDto,
     { session }: UserSession,
   ): Promise<Professional> {
+    console.log('session', session);
     if (session.userId !== data.userId) {
       throw new Error('userId does not match');
     }

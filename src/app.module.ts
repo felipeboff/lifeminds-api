@@ -9,6 +9,7 @@ import { auth } from './auth';
 import { ProfessionalsModule } from './professionals/professional.module';
 import { APP_GUARD } from '@nestjs/core';
 import { PatientsModule } from './patients/patients.module';
+import { CreateProfessionalHook } from './professionals/hooks/create-professional.hook';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { PatientsModule } from './patients/patients.module';
       useClass: AuthGuard,
     },
     AppService,
+    CreateProfessionalHook,
   ],
 })
 export class AppModule {}

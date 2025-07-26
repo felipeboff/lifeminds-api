@@ -12,6 +12,10 @@ export class ProfessionalsRepository {
     private professionalsRepository: Repository<Professional>,
   ) {}
 
+  async findMany(): Promise<Professional[]> {
+    return this.professionalsRepository.find();
+  }
+
   async findById(id: string): Promise<Professional | null> {
     return await this.professionalsRepository.findOne({
       where: { id },
@@ -19,8 +23,13 @@ export class ProfessionalsRepository {
   }
 
   async findByUserId(userId: string): Promise<Professional | null> {
-    return await this.professionalsRepository.findOne({
-      where: { userId },
+    return this.professionalsRepository.findOne({
+      where: {
+        user: {
+          id: userId,
+        },
+      },
+      relations: ['user'],
     });
   }
 
