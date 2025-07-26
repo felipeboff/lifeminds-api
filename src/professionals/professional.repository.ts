@@ -24,20 +24,11 @@ export class ProfessionalsRepository {
     });
   }
 
-  async findMany(): Promise<Professional[]> {
-    return await this.professionalsRepository.find();
-  }
-
   async create(data: CreateProfessionalDto): Promise<Professional> {
     return await this.professionalsRepository.save(data);
   }
 
-  async update(id: string, data: UpdateProfessionalDto): Promise<Professional> {
+  async update(id: string, data: UpdateProfessionalDto): Promise<void> {
     await this.professionalsRepository.update(id, data);
-    return (await this.findById(id)) as Professional;
-  }
-
-  async delete(id: string): Promise<void> {
-    await this.professionalsRepository.delete(id);
   }
 }
