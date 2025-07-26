@@ -1,36 +1,26 @@
 import { ProfessionalsService } from './../professionals/professional.service';
-import { ProfessionalsRepository } from './../professionals/professional.repository';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PatientsRepository } from './patients.repository';
 import { Patient } from './entities/patient.entity';
 import { CreatePatientDto } from './dto/create-patient.dto';
 import { UpdatePatientDto } from './dto/update-patient.dto';
 import { UserSession } from '@thallesp/nestjs-better-auth';
-import { Professional } from 'src/professionals/entities/professional.entity';
 
 @Injectable()
 export class PatientsService {
   constructor(
     private readonly patientsRepo: PatientsRepository,
-    private readonly professionalsRepo: ProfessionalsRepository,
     private readonly professionalsService: ProfessionalsService,
   ) {}
 
-  private async getProfessional({
-    session,
-  }: UserSession): Promise<Professional> {
-    const professional = await this.professionalsRepo.findByUserId(
-      session.userId,
-    );
-    if (!professional) {
-      throw new BadRequestException('professional not found');
-    }
-    return professional;
-  }
-
   async findById(id: string, session: UserSession): Promise<Patient> {
-    const professional = await this.getProfessional(session);
+    const professional = await this.professionalsService.findByUserId(
+      session.session.userId,
+      session,
+    );
+
     const patient = await this.patientsRepo.findById(id, professional.id);
+
     if (!patient) {
       throw new BadRequestException('patient not found');
     }
@@ -39,12 +29,20 @@ export class PatientsService {
   }
 
   async findMany(session: UserSession): Promise<Patient[]> {
-    const professional = await this.getProfessional(session);
+    const professional = await this.professionalsService.findByUserId(
+      session.session.userId,
+      session,
+    );
+
     return await this.patientsRepo.findMany(professional.id);
   }
 
   async create(data: CreatePatientDto, session: UserSession): Promise<Patient> {
-    const professional = await this.getProfessional(session);
+    const professional = await this.professionalsService.findByUserId(
+      session.session.userId,
+      session,
+    );
+
     if (data.professionalId !== professional.id) {
       throw new BadRequestException(
         'you cannot create a patient for another professional',
