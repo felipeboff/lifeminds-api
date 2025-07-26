@@ -22,6 +22,13 @@ export class UsersService {
       throw new BadRequestException('user not found');
     }
 
+    if (data.email) {
+      const userEmail = await this.usersRepo.findByEmail(data.email);
+      if (userEmail && userEmail.id !== id) {
+        throw new BadRequestException('email already exists');
+      }
+    }
+
     return this.usersRepo.update(id, data);
   }
 
