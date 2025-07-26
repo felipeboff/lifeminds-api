@@ -33,9 +33,6 @@ export class Professional {
   @Column({ type: 'uuid' })
   userId: string;
 
-  @Column({ type: 'uuid' })
-  professionalId: string;
-
   @Column({
     type: 'timestamp',
     nullable: false,
