@@ -23,7 +23,7 @@ import { Session, UserSession } from '@thallesp/nestjs-better-auth';
 export class ProfessionalsController {
   constructor(private readonly professionalsService: ProfessionalsService) {}
 
-  @Get('/user/:userId')
+  @Get('/by-user/:userId')
   findByUserId(
     @Param('userId', new ParseUUIDPipe()) id: string,
     @Session() session: UserSession,
