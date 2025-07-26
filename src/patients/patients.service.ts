@@ -13,7 +13,7 @@ export class PatientsService {
     private readonly professionalsService: ProfessionalsService,
   ) {}
 
-  async findById(id: string, session: UserSession): Promise<Patient> {
+  public async findById(id: string, session: UserSession): Promise<Patient> {
     const professional = await this.professionalsService.findByUserId(
       session.session.userId,
       session,
@@ -28,7 +28,7 @@ export class PatientsService {
     return patient;
   }
 
-  async findMany(session: UserSession): Promise<Patient[]> {
+  public async findMany(session: UserSession): Promise<Patient[]> {
     const professional = await this.professionalsService.findByUserId(
       session.session.userId,
       session,
@@ -37,7 +37,10 @@ export class PatientsService {
     return await this.patientsRepo.findMany(professional.id);
   }
 
-  async create(data: CreatePatientDto, session: UserSession): Promise<Patient> {
+  public async create(
+    data: CreatePatientDto,
+    session: UserSession,
+  ): Promise<Patient> {
     const professional = await this.professionalsService.findByUserId(
       session.session.userId,
       session,
@@ -57,7 +60,7 @@ export class PatientsService {
     return await this.patientsRepo.create(patient);
   }
 
-  async update(
+  public async update(
     id: string,
     data: UpdatePatientDto,
     session: UserSession,
@@ -80,7 +83,7 @@ export class PatientsService {
     return patientUpdated;
   }
 
-  async delete(id: string, session: UserSession): Promise<void> {
+  public async delete(id: string, session: UserSession): Promise<void> {
     await this.findById(id, session);
     await this.patientsRepo.delete(id);
   }

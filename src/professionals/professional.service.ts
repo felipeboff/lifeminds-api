@@ -9,11 +9,7 @@ import { UserSession } from '@thallesp/nestjs-better-auth';
 export class ProfessionalsService {
   constructor(private readonly professionalsRepo: ProfessionalsRepository) {}
 
-  async findMany(): Promise<Professional[]> {
-    return await this.professionalsRepo.findMany();
-  }
-
-  async findById(
+  private async findById(
     professionalId: string,
     { session }: UserSession,
   ): Promise<Professional> {
@@ -25,7 +21,7 @@ export class ProfessionalsService {
     return professional;
   }
 
-  async findByUserId(
+  public async findByUserId(
     userId: string,
     { session }: UserSession,
   ): Promise<Professional> {
@@ -41,7 +37,7 @@ export class ProfessionalsService {
     return professional;
   }
 
-  async create(
+  public async create(
     data: CreateProfessionalDto,
     { session }: UserSession,
   ): Promise<Professional> {
@@ -56,12 +52,13 @@ export class ProfessionalsService {
     return await this.professionalsRepo.create(professional);
   }
 
-  async update(
-    professionalId: string,
+  public async update(
+    id: string,
     data: UpdateProfessionalDto,
     session: UserSession,
   ): Promise<Professional> {
-    await this.professionalsRepo.update(professionalId, data);
-    return await this.findById(professionalId, session);
+    await this.findById(id, session);
+    await this.professionalsRepo.update(id, data);
+    return await this.findById(id, session);
   }
 }
