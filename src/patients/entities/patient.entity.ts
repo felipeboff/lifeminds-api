@@ -36,7 +36,10 @@ export class Patient {
   @ManyToOne(() => Professional, (professional) => professional.patients, {
     onDelete: 'CASCADE',
   })
-  @JoinColumn({ name: 'professionalId', referencedColumnName: 'id' })
+  @JoinColumn({ name: 'professionalId' })
+  professional: Professional;
+
+  @Column({ type: 'uuid' })
   professionalId: string;
 
   @Column({

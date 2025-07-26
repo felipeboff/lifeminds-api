@@ -7,11 +7,11 @@ import {
   HttpException,
   HttpStatus,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
 } from '@nestjs/common';
 import { PatientsService } from './patients.service';
-import { isUUID } from 'class-validator';
 import {
   CreatePatientDto,
   CreatePatientSchema,
@@ -20,7 +20,7 @@ import {
   UpdatePatientDto,
   UpdatePatientSchema,
 } from './dto/update-patient.dto';
-import { Session, UserSession } from '@thallesp/nestjs-better-auth';
+import { Public, Session, UserSession } from '@thallesp/nestjs-better-auth';
 
 @Controller('patients')
 export class PatientsController {
@@ -28,23 +28,24 @@ export class PatientsController {
 
   @Get()
   findMany(@Session() session: UserSession) {
-    console.log(session);
-    return this.patientsService.findMany();
+    return this.patientsService.findMany(session);
   }
 
   @Get(':id')
-  findById(@Param('id') id: string) {
-    if (!isUUID(id)) {
-      throw new HttpException(
-        'invalid patient id format',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-    return this.patientsService.findById(id);
+  @Public()
+  findById(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Session() session: UserSession,
+  ) {
+    return this.patientsService.findById(id, session);
   }
 
   @Put(':id')
-  updateUser(@Param('id') id: string, @Body() body: UpdatePatientDto) {
+  updateUser(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: UpdatePatientDto,
+    @Session() session: UserSession,
+  ) {
     const userParsed = UpdatePatientSchema.safeParse(body);
     if (!userParsed.success) {
       throw new HttpException(
@@ -52,17 +53,12 @@ export class PatientsController {
         HttpStatus.BAD_REQUEST,
       );
     }
-    if (!isUUID(id)) {
-      throw new HttpException(
-        'invalid patient id format',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-    return this.patientsService.update(id, body);
+
+    return this.patientsService.update(id, userParsed.data, session);
   }
 
   @Post()
-  create(@Body() body: CreatePatientDto) {
+  create(@Body() body: CreatePatientDto, @Session() session: UserSession) {
     const patientParsed = CreatePatientSchema.safeParse(body);
     console.log(patientParsed.error);
     if (!patientParsed.success) {
@@ -70,17 +66,15 @@ export class PatientsController {
         patientParsed.error.errors.map((err) => err.message).join(', '),
       );
     }
-    return this.patientsService.create(patientParsed.data);
+
+    return this.patientsService.create(patientParsed.data, session);
   }
 
   @Delete(':id')
-  deleteUser(@Param('id') id: string) {
-    if (!isUUID(id)) {
-      throw new HttpException(
-        'invalid patient id format',
-        HttpStatus.BAD_REQUEST,
-      );
-    }
-    return this.patientsService.delete(id);
+  deleteUser(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Session() session: UserSession,
+  ) {
+    return this.patientsService.delete(id, session);
   }
 }
