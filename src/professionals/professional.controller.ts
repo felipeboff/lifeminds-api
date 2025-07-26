@@ -17,17 +17,11 @@ import {
   CreateProfessionalDto,
   CreateProfessionalSchema,
 } from './dto/create-professional.dto';
-import { Public, Session, UserSession } from '@thallesp/nestjs-better-auth';
+import { Session, UserSession } from '@thallesp/nestjs-better-auth';
 
 @Controller('professionals')
 export class ProfessionalsController {
   constructor(private readonly professionalsService: ProfessionalsService) {}
-
-  @Get()
-  @Public()
-  findMany() {
-    return this.professionalsService.findMany();
-  }
 
   @Get('/user/:userId')
   findByUserId(
