@@ -2,7 +2,6 @@ import { betterAuth } from 'better-auth';
 import { Pool } from 'pg';
 import { config } from 'dotenv';
 import { bearer } from 'better-auth/plugins';
-import { google } from 'better-auth/social-providers'
 
 config();
 
