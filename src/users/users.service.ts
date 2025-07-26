@@ -8,7 +8,7 @@ import { UserSession } from '@thallesp/nestjs-better-auth';
 export class UsersService {
   constructor(private readonly usersRepo: UsersRepository) {}
 
-  async update(
+  public async update(
     id: string,
     data: UpdateUserDto,
     { session }: UserSession,
@@ -32,7 +32,7 @@ export class UsersService {
     return this.usersRepo.update(id, data);
   }
 
-  async delete(id: string, { session }: UserSession): Promise<void> {
+  public async delete(id: string, { session }: UserSession): Promise<void> {
     if (session.userId !== id) {
       throw new BadRequestException('userId does not match');
     }
