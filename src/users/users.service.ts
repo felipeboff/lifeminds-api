@@ -14,19 +14,19 @@ export class UsersService {
   async findById(id: string): Promise<User> {
     const user = await this.usersRepo.findById(id);
     if (!user) {
-      throw new BadRequestException('User not found');
+      throw new BadRequestException('user not found');
     }
     return user;
   }
 
-  findAll(): Promise<User[]> {
+  findMany(): Promise<User[]> {
     return this.usersRepo.findMany();
   }
 
   async create(data: CreateUserDto): Promise<{ user: User; account: Account }> {
     const userExists = await this.usersRepo.findByEmail(data.email);
     if (userExists) {
-      throw new BadRequestException('User with this email already exists');
+      throw new BadRequestException('user with this email already exists');
     }
 
     const user: CreateUserDto & { id: string } = {
@@ -54,7 +54,7 @@ export class UsersService {
   async update(id: string, data: UpdateUserDto): Promise<User> {
     const user = await this.usersRepo.findById(id);
     if (!user) {
-      throw new BadRequestException('User not found');
+      throw new BadRequestException('user not found');
     }
     return this.usersRepo.update(id, data);
   }
@@ -62,7 +62,7 @@ export class UsersService {
   async delete(id: string): Promise<void> {
     const user = await this.usersRepo.findById(id);
     if (!user) {
-      throw new BadRequestException('User not found');
+      throw new BadRequestException('user not found');
     }
     await this.usersRepo.delete(id);
   }

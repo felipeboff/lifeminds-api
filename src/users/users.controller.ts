@@ -19,8 +19,8 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Get()
-  findAll() {
-    return this.usersService.findAll();
+  findMany() {
+    return this.usersService.findMany();
   }
 
   @Get('me')
@@ -31,7 +31,7 @@ export class UsersController {
   @Get(':id')
   findById(@Param('id') id: string) {
     if (!isUUID(id)) {
-      throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
+      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
     }
     return this.usersService.findById(id);
   }
@@ -46,7 +46,7 @@ export class UsersController {
       );
     }
     if (!isUUID(id)) {
-      throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
+      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
     }
     return this.usersService.update(id, body);
   }
@@ -54,7 +54,7 @@ export class UsersController {
   @Delete(':id')
   deleteUser(@Param('id') id: string) {
     if (!isUUID(id)) {
-      throw new HttpException('Invalid user ID format', HttpStatus.BAD_REQUEST);
+      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
     }
     return this.usersService.delete(id);
   }

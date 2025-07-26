@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
@@ -38,7 +38,11 @@ export class UsersRepository {
 
   async update(id: string, data: UpdateUserDto): Promise<User> {
     await this.usersRepository.update(id, data);
-    return (await this.findById(id)) as User;
+    const userUpdated = await this.findById(id);
+    if (!userUpdated) {
+      throw new BadRequestException('Error updating user');
+    }
+    return userUpdated;
   }
 
   async delete(id: string): Promise<void> {

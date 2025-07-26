@@ -8,6 +8,7 @@ import { AuthModule, AuthGuard } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth';
 import { ProfessionalsModule } from './professionals/professional.module';
 import { APP_GUARD } from '@nestjs/core';
+import { PatientsModule } from './patients/patients.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { APP_GUARD } from '@nestjs/core';
     }),
     UsersModule,
     ProfessionalsModule,
+    PatientsModule,
     AuthModule.forRoot(auth),
   ],
   controllers: [AppController],

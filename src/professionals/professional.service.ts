@@ -12,7 +12,7 @@ export class ProfessionalsService {
     return await this.professionalsRepo.findById(professionalId);
   }
 
-  findAll(): Promise<Professional[]> {
+  findMany(): Promise<Professional[]> {
     return this.professionalsRepo.findMany();
   }
 

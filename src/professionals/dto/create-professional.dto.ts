@@ -2,18 +2,22 @@ import { z } from 'zod';
 
 export const CreateProfessionalSchema = z
   .object({
-    name: z.string().min(1, { message: 'Name is required' }),
+    name: z
+      .string({ message: 'name is required' })
+      .nonempty({ message: 'name not empty' }),
 
     cpf: z
       .string()
-      .min(14, { message: 'CPF must be at least 14 characters' })
+      .min(14, { message: 'cpf must be at least 14 characters' })
       .optional(),
 
     crp: z.string().optional(),
 
-    phone: z.string().nonempty({ message: 'Phone is required' }).optional(),
+    phone: z.string().optional(),
 
-    userId: z.string().uuid({ message: 'userId is required' }),
+    userId: z
+      .string({ message: 'userId is required' })
+      .uuid({ message: 'userId is invalid format' }),
   })
   .strict();
 
