@@ -14,19 +14,19 @@ export class UsersRepository {
     private accountsRepository: Repository<Account>,
   ) {}
 
-  async findById(id: string): Promise<User | null> {
+  public async findById(id: string): Promise<User | null> {
     return await this.usersRepository.findOne({
       where: { id: id },
     });
   }
 
-  async findByEmail(email: string): Promise<User | null> {
+  public async findByEmail(email: string): Promise<User | null> {
     return await this.usersRepository.findOne({
       where: { email },
     });
   }
 
-  async update(id: string, data: UpdateUserDto): Promise<User> {
+  public async update(id: string, data: UpdateUserDto): Promise<User> {
     await this.usersRepository.update(id, data);
     const userUpdated = await this.findById(id);
 
@@ -37,7 +37,7 @@ export class UsersRepository {
     return userUpdated;
   }
 
-  async delete(id: string): Promise<void> {
+  public async delete(id: string): Promise<void> {
     await this.usersRepository.delete(id);
   }
 }

@@ -19,17 +19,17 @@ export class CreateProfessionalHook {
   }
 
   @AfterHook('/sign-up/email')
-  async handleEmail(ctx: ExtendedAuthContext) {
+  public async handleEmail(ctx: ExtendedAuthContext) {
     await handleSession(ctx.context?.newSession);
   }
 
   @AfterHook('/sign-up/oauth')
-  async handleOauth(ctx: ExtendedAuthContext) {
+  public async handleOauth(ctx: ExtendedAuthContext) {
     await handleSession(ctx.context?.newSession);
   }
 
   @AfterHook('/sign-up/magic-link')
-  async handleMagicLink(ctx: ExtendedAuthContext) {
+  public async handleMagicLink(ctx: ExtendedAuthContext) {
     await handleSession(ctx.context?.newSession);
   }
 }
