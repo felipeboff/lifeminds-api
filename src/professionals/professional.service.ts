@@ -9,7 +9,12 @@ export class ProfessionalsService {
   constructor(private readonly professionalsRepo: ProfessionalsRepository) {}
 
   async findById(professionalId: string): Promise<Professional | null> {
-    return await this.professionalsRepo.findById(professionalId);
+    const professional = await this.professionalsRepo.findById(professionalId);
+    if (!professional) {
+      throw new Error('professional not found');
+    }
+
+    return professional;
   }
 
   findMany(): Promise<Professional[]> {

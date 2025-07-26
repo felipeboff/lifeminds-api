@@ -3,9 +3,8 @@ import {
   Body,
   Controller,
   Get,
-  HttpException,
-  HttpStatus,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
 } from '@nestjs/common';
@@ -14,7 +13,6 @@ import {
   UpdateProfessionalDto,
   UpdateProfessionalSchema,
 } from './dto/update-professional.dto';
-import { isUUID } from 'class-validator';
 import {
   CreateProfessionalDto,
   CreateProfessionalSchema,
@@ -25,7 +23,7 @@ export class ProfessionalsController {
   constructor(private readonly professionalsService: ProfessionalsService) {}
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.professionalsService.findById(id);
   }
 
@@ -41,11 +39,10 @@ export class ProfessionalsController {
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() body: UpdateProfessionalDto) {
-    if (!isUUID(id)) {
-      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
-    }
-
+  update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: UpdateProfessionalDto,
+  ) {
     const professionalParsed = UpdateProfessionalSchema.safeParse(body);
     if (!professionalParsed.success) {
       throw new BadRequestException(
