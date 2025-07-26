@@ -6,11 +6,11 @@ import {
   HttpException,
   HttpStatus,
   Param,
+  ParseUUIDPipe,
   Put,
   Req,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { isUUID } from 'class-validator';
 import { UpdateUserDto, UpdateUserSchema } from './dto/update-user.dto';
 import { UserSession } from '@thallesp/nestjs-better-auth';
 
@@ -29,15 +29,15 @@ export class UsersController {
   }
 
   @Get(':id')
-  findById(@Param('id') id: string) {
-    if (!isUUID(id)) {
-      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
-    }
+  findById(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.usersService.findById(id);
   }
 
   @Put(':id')
-  updateUser(@Param('id') id: string, @Body() body: UpdateUserDto) {
+  updateUser(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: UpdateUserDto,
+  ) {
     const userParsed = UpdateUserSchema.safeParse(body);
     if (!userParsed.success) {
       throw new HttpException(
@@ -45,17 +45,12 @@ export class UsersController {
         HttpStatus.BAD_REQUEST,
       );
     }
-    if (!isUUID(id)) {
-      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
-    }
-    return this.usersService.update(id, body);
+
+    return this.usersService.update(id, userParsed.data);
   }
 
   @Delete(':id')
-  deleteUser(@Param('id') id: string) {
-    if (!isUUID(id)) {
-      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
-    }
+  deleteUser(@Param('id', new ParseUUIDPipe()) id: string) {
     return this.usersService.delete(id);
   }
 }
