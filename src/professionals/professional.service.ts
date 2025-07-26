@@ -45,7 +45,6 @@ export class ProfessionalsService {
     data: CreateProfessionalDto,
     { session }: UserSession,
   ): Promise<Professional> {
-    console.log('session', session);
     if (session.userId !== data.userId) {
       throw new Error('userId does not match');
     }

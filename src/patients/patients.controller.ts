@@ -60,7 +60,6 @@ export class PatientsController {
   @Post()
   create(@Body() body: CreatePatientDto, @Session() session: UserSession) {
     const patientParsed = CreatePatientSchema.safeParse(body);
-    console.log(patientParsed.error);
     if (!patientParsed.success) {
       throw new BadRequestException(
         patientParsed.error.errors.map((err) => err.message).join(', '),
