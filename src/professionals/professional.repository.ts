@@ -12,29 +12,28 @@ export class ProfessionalsRepository {
     private professionalsRepository: Repository<Professional>,
   ) {}
 
-  async findById(professionalId: string): Promise<Professional | null> {
+  public async findById(id: string): Promise<Professional | null> {
     return await this.professionalsRepository.findOne({
-      where: { id: professionalId },
+      where: { id },
     });
   }
 
-  async findMany(): Promise<Professional[]> {
-    return await this.professionalsRepository.find();
+  public async findByUserId(userId: string): Promise<Professional | null> {
+    return this.professionalsRepository.findOne({
+      where: {
+        user: {
+          id: userId,
+        },
+      },
+      relations: ['user'],
+    });
   }
 
-  async create(data: CreateProfessionalDto): Promise<Professional> {
+  public async create(data: CreateProfessionalDto): Promise<Professional> {
     return await this.professionalsRepository.save(data);
   }
 
-  async update(
-    professionalId: string,
-    data: UpdateProfessionalDto,
-  ): Promise<Professional> {
-    await this.professionalsRepository.update(professionalId, data);
-    return (await this.findById(professionalId)) as Professional;
-  }
-
-  async delete(professionalId: string): Promise<void> {
-    await this.professionalsRepository.delete(professionalId);
+  public async update(id: string, data: UpdateProfessionalDto): Promise<void> {
+    await this.professionalsRepository.update(id, data);
   }
 }

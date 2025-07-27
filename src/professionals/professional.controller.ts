@@ -3,10 +3,8 @@ import {
   Body,
   Controller,
   Get,
-  HttpException,
-  HttpStatus,
   Param,
-  Post,
+  ParseUUIDPipe,
   Put,
 } from '@nestjs/common';
 import { ProfessionalsService } from './professional.service';
@@ -14,38 +12,23 @@ import {
   UpdateProfessionalDto,
   UpdateProfessionalSchema,
 } from './dto/update-professional.dto';
-import { isUUID } from 'class-validator';
-import {
-  CreateProfessionalDto,
-  CreateProfessionalSchema,
-} from './dto/create-professional.dto';
+import { Session, UserSession } from '@thallesp/nestjs-better-auth';
 
 @Controller('professionals')
 export class ProfessionalsController {
   constructor(private readonly professionalsService: ProfessionalsService) {}
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.professionalsService.findById(id);
-  }
-
-  @Post()
-  create(@Body() body: CreateProfessionalDto) {
-    const professionalParsed = CreateProfessionalSchema.safeParse(body);
-    if (!professionalParsed.success) {
-      throw new BadRequestException(
-        professionalParsed.error.errors.map((err) => err.message).join(', '),
-      );
-    }
-    return this.professionalsService.create(professionalParsed.data);
+  @Get('/me')
+  findByUserId(@Session() session: UserSession) {
+    return this.professionalsService.findByUserId(session.user.id, session);
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() body: UpdateProfessionalDto) {
-    if (!isUUID(id)) {
-      throw new HttpException('invalid user id format', HttpStatus.BAD_REQUEST);
-    }
-
+  update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: UpdateProfessionalDto,
+    @Session() session: UserSession,
+  ) {
     const professionalParsed = UpdateProfessionalSchema.safeParse(body);
     if (!professionalParsed.success) {
       throw new BadRequestException(
@@ -53,6 +36,10 @@ export class ProfessionalsController {
       );
     }
 
-    return this.professionalsService.update(id, professionalParsed.data);
+    return this.professionalsService.update(
+      id,
+      professionalParsed.data,
+      session,
+    );
   }
 }

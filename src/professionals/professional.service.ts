@@ -3,20 +3,48 @@ import { ProfessionalsRepository } from './professional.repository';
 import { Professional } from './entities/professional.entity';
 import { UpdateProfessionalDto } from './dto/update-professional.dto';
 import { CreateProfessionalDto } from './dto/create-professional.dto';
+import { UserSession } from '@thallesp/nestjs-better-auth';
 
 @Injectable()
 export class ProfessionalsService {
   constructor(private readonly professionalsRepo: ProfessionalsRepository) {}
 
-  async findById(professionalId: string): Promise<Professional | null> {
-    return await this.professionalsRepo.findById(professionalId);
+  private async findById(
+    professionalId: string,
+    { session }: UserSession,
+  ): Promise<Professional> {
+    const professional = await this.professionalsRepo.findById(professionalId);
+    if (!professional || professional.userId !== session.userId) {
+      throw new Error('professional not found');
+    }
+
+    return professional;
   }
 
-  findMany(): Promise<Professional[]> {
-    return this.professionalsRepo.findMany();
+  public async findByUserId(
+    userId: string,
+    { session }: UserSession,
+  ): Promise<Professional> {
+    if (session.userId !== userId) {
+      throw new Error('professional not found');
+    }
+
+    const professional = await this.professionalsRepo.findByUserId(userId);
+    if (!professional) {
+      throw new Error('professional not found');
+    }
+
+    return professional;
   }
 
-  async create(data: CreateProfessionalDto): Promise<Professional> {
+  public async create(
+    data: CreateProfessionalDto,
+    { session }: UserSession,
+  ): Promise<Professional> {
+    if (session.userId !== data.userId) {
+      throw new Error('userId does not match');
+    }
+
     const professional: CreateProfessionalDto & { id: string } = {
       ...data,
       id: crypto.randomUUID(),
@@ -24,14 +52,13 @@ export class ProfessionalsService {
     return await this.professionalsRepo.create(professional);
   }
 
-  async update(
-    professionalId: string,
+  public async update(
+    id: string,
     data: UpdateProfessionalDto,
+    session: UserSession,
   ): Promise<Professional> {
-    return await this.professionalsRepo.update(professionalId, data);
-  }
-
-  async delete(professionalId: string): Promise<void> {
-    return await this.professionalsRepo.delete(professionalId);
+    await this.findById(id, session);
+    await this.professionalsRepo.update(id, data);
+    return await this.findById(id, session);
   }
 }
