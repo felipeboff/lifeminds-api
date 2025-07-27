@@ -9,6 +9,7 @@ import { auth } from './auth';
 import { ProfessionalsModule } from './professionals/professional.module';
 import { APP_GUARD } from '@nestjs/core';
 import { PatientsModule } from './patients/patients.module';
+import { AppointmentsModule } from './appointments/appointments.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { PatientsModule } from './patients/patients.module';
     UsersModule,
     ProfessionalsModule,
     PatientsModule,
+    AppointmentsModule,
     AuthModule.forRoot(auth),
   ],
   controllers: [AppController],

@@ -3,6 +3,7 @@ import { UsersRepository } from './users.repository';
 import { User } from 'better-auth/*';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserSession } from '@thallesp/nestjs-better-auth';
+import { AccountProviderId } from './entities/account.entity';
 
 @Injectable()
 export class UsersService {
@@ -43,5 +44,13 @@ export class UsersService {
     }
 
     await this.usersRepo.delete(id);
+  }
+
+  public async getAccountsByUserId(
+    userId: string,
+    type: AccountProviderId = 'credential',
+  ) {
+    // validations?
+    return this.usersRepo.findAccountsByUserId(userId, type);
   }
 }

@@ -8,6 +8,13 @@ import {
 
 import { User } from './user.entity';
 
+export enum ENUMAccountProviderId {
+  'google',
+  'credential',
+}
+
+export type AccountProviderId = keyof typeof ENUMAccountProviderId;
+
 @Entity('account')
 export class Account {
   @PrimaryGeneratedColumn('uuid')
@@ -16,11 +23,14 @@ export class Account {
   @Column({ type: 'text', nullable: false })
   accountId: string;
 
-  @Column({ type: 'text', nullable: false })
-  providerId: string;
+  @Column({ type: 'text', nullable: false, enum: ENUMAccountProviderId })
+  providerId: AccountProviderId;
 
-  @ManyToOne(() => User)
-  @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
+  @ManyToOne(() => User, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'userId' })
+  user: User;
+
+  @Column({ type: 'uuid' })
   userId: string;
 
   @Column({ type: 'text', nullable: true })

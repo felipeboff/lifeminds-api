@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { Account } from 'src/users/entities/account.entity';
+import { Account, AccountProviderId } from 'src/users/entities/account.entity';
 
 @Injectable()
 export class UsersRepository {
@@ -23,6 +23,15 @@ export class UsersRepository {
   public async findByEmail(email: string): Promise<User | null> {
     return await this.usersRepository.findOne({
       where: { email },
+    });
+  }
+
+  public async findAccountsByUserId(userId: string, type: AccountProviderId) {
+    return await this.accountsRepository.findOne({
+      where: {
+        userId,
+        providerId: type,
+      },
     });
   }
 
