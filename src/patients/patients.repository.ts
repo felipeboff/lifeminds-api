@@ -18,14 +18,12 @@ export class PatientsRepository {
   ): Promise<Patient | null> {
     return await this.patientRepository.findOne({
       where: { id: id, professional: { id: professionalId } },
-      relations: ['professional'],
     });
   }
 
   public async findMany(professionalId: string): Promise<Patient[]> {
     return this.patientRepository.find({
       where: { professional: { id: professionalId } },
-      relations: ['professional'],
     });
   }
 

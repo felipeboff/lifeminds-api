@@ -25,7 +25,6 @@ export class ProfessionalsRepository {
           id: userId,
         },
       },
-      relations: ['user'],
     });
   }
 
