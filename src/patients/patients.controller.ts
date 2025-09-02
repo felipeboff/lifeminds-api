@@ -49,7 +49,7 @@ export class PatientsController {
     const userParsed = UpdatePatientSchema.safeParse(body);
     if (!userParsed.success) {
       throw new HttpException(
-        userParsed.error.errors.map((err) => err.message).join(', '),
+        userParsed.error.issues.map((err) => err.message).join(', '),
         HttpStatus.BAD_REQUEST,
       );
     }
@@ -62,7 +62,7 @@ export class PatientsController {
     const patientParsed = CreatePatientSchema.safeParse(body);
     if (!patientParsed.success) {
       throw new BadRequestException(
-        patientParsed.error.errors.map((err) => err.message).join(', '),
+        patientParsed.error.issues.map((err) => err.message).join(', '),
       );
     }
 

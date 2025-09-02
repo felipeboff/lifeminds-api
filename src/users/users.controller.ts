@@ -31,7 +31,7 @@ export class UsersController {
     const userParsed = UpdateUserSchema.safeParse(body);
     if (!userParsed.success) {
       throw new HttpException(
-        userParsed.error.errors.map((err) => err.message).join(', '),
+        userParsed.error.issues.map((err) => err.message).join(', '),
         HttpStatus.BAD_REQUEST,
       );
     }

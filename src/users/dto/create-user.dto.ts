@@ -10,7 +10,7 @@ export enum UserRole {
 export const CreateUserSchema = z
   .object({
     name: z
-      .string({ required_error: 'name is required' })
+      .string({ error: 'name is required' })
       .nonempty({ message: 'name cannot be empty' }),
 
     email: z

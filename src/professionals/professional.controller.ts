@@ -32,7 +32,7 @@ export class ProfessionalsController {
     const professionalParsed = UpdateProfessionalSchema.safeParse(body);
     if (!professionalParsed.success) {
       throw new BadRequestException(
-        professionalParsed.error.errors.map((err) => err.message).join(', '),
+        professionalParsed.error.issues.map((err) => err.message).join(', '),
       );
     }
 
