@@ -23,7 +23,7 @@ export const auth = betterAuth({
     },
   },
   database: new Pool({
-    connectionString: process.env.POSTGRES_URL,
+    connectionString: process.env.DATABASE_URL,
   }),
   advanced: {
     database: {
