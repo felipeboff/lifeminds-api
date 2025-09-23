@@ -9,22 +9,13 @@ export enum UserRole {
 
 export const CreateUserSchema = z
   .object({
-    name: z
-      .string({ error: 'name is required' })
-      .nonempty({ message: 'name cannot be empty' }),
-
-    email: z
-      .string({ message: 'email is required' })
-      .email({ message: 'invalid email format' }),
-
+    name: z.string('name is required').nonempty('name cannot be empty'),
+    email: z.email('invalid email format'),
     password: z
-      .string({ message: 'password is required' })
-      .min(6, { message: 'password must be at least 6 characters long' }),
-
+      .string('password is required')
+      .min(6, 'password must be at least 6 characters long'),
     image: z.string().optional(),
-
     emailVerified: z.boolean().optional(),
-
     role: z.enum(Object.values(UserRole) as [UserRole, ...UserRole[]]),
   })
   .strict();
